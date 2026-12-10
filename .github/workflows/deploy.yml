@@ -32,5 +32,5 @@ jobs:
           push: true
           # Đặt tag cho image (ví dụ: ghcr.io/hoidanit/my-app:latest)
           tags: |
-            ghcr.io/${{ github.repository_owner }}/frontend-react-test-build:v4
+            frontend-react-test-build:v4
 #           ghcr.io/${{ github.repository }}:${{ github.sha }}
