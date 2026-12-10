@@ -36,3 +36,5 @@ jobs:
         run: echo "Port la ${{ vars.APP_PORT }}"
       - name: Dung Variable cua Repo but null
         run: echo "Null la ${{ vars.VAR_NULL }}"
+      - name: Dung Variable cua Repo but null 2
+        run: echo "Null la ${{ vars.VAR_NULL-2 }}"
