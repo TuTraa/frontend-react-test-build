@@ -24,13 +24,17 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      # GHCR yêu cầu tên image viết thường
+      - name: Lowercase owner
+        run: echo "OWNER=${GITHUB_REPOSITORY_OWNER,,}" >> $GITHUB_ENV
+
       # Vừa build vừa đẩy lên kho lưu trữ
       - name: Build and push Docker image
         uses: docker/build-push-action@v6
         with:
           context: .
           push: true
-          # Đặt tag cho image (ví dụ: ghcr.io/hoidanit/my-app:latest)
+          # Tag phải có tiền tố ghcr.io/<owner>/, nếu không sẽ bị đẩy lên docker.io/library
           tags: |
-            frontend-react-test-build:v4
-#           ghcr.io/${{ github.repository }}:${{ github.sha }}
+            ghcr.io/${{ env.OWNER }}/frontend-react-test-build:v4
+            ghcr.io/${{ env.OWNER }}/frontend-react-test-build:${{ github.sha }}
