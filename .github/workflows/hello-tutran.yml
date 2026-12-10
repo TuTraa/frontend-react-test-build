@@ -29,3 +29,10 @@ jobs:
       # Bước 3: Kiểm tra 
       - name: Step 3 Check if Node.js is installed
         run: pwd && ls -a && node -v
+
+      - name: Dung Secret cua Repo
+        run: echo "Token la ${{ secrets.MY_REPO_TOKEN }}"
+      - name: Dung Variable cua Repo
+        run: echo "Port la ${{ vars.APP_PORT }}"
+      - name: Dung Variable cua Repo but null
+        run: echo "Null la ${{ vars.VAR_NULL }}"
