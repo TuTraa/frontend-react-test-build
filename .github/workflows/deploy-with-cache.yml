@@ -51,6 +51,9 @@ jobs:
           username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           script: |
+            # Dừng ngay khi có lệnh lỗi để workflow báo fail thay vì báo thành công giả
+            set -e
+
             # 1. Login để có quyền pull (dùng PAT_TOKEN)
             echo "${{ secrets.PAT_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
 
