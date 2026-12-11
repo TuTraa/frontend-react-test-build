@@ -25,12 +25,16 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      # GHCR bắt buộc tên image viết thường (github.repository = TuTraa/... có chữ hoa)
+      - name: Lowercase image name
+        run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}" >> $GITHUB_ENV
+
       - name: Build and Push
         uses: docker/build-push-action@v6.18.0
         with:
           context: .
           push: true
-          tags: ghcr.io/${{ github.repository }}:latest
+          tags: ${{ env.IMAGE }}:latest
           #Tối uu hóa thời gian build bằng cách sử dụng cache
           cache-from: type=gha
           cache-to: type=gha,mode=max
